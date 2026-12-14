@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Class Opener · Teacher</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/teacher.js"></script>
+</head>
+<body class="teacher">
+  <main class="wrap">
+    <header class="top top-row">
+      <h1>Class Opener · Teacher</h1>
+      <button type="button" id="logout" class="link" hidden>Lock</button>
+    </header>
+
+    <!-- PIN -->
+    <section id="view-login" class="card">
+      <h2>Enter your PIN</h2>
+      <form id="login-form" class="form-row">
+        <label>PIN
+          <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="64" required>
+        </label>
+        <button type="submit" id="login-btn" class="btn primary">Open</button>
+      </form>
+      <p id="login-msg" class="msg" role="alert"></p>
+    </section>
+
+    <!-- Dashboard -->
+    <div id="view-dash" hidden>
+      <section class="card">
+        <div class="form-row">
+          <label>Date <input id="date" type="date"></label>
+          <label>Workshop
+            <select id="workshop">
+              <option value="">All</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+            </select>
+          </label>
+          <button type="button" id="refresh" class="btn small">Refresh</button>
+          <label class="check"><input id="auto" type="checkbox" checked> Auto-refresh today</label>
+          <label class="check"><input id="hide" type="checkbox"> Hide individual answers (projector)</label>
+        </div>
+        <p id="dash-msg" class="msg" role="alert"></p>
+        <p id="updated" class="muted"></p>
+      </section>
+
+      <section class="card" aria-live="polite">
+        <h2 id="q-prompt"></h2>
+        <p id="q-meta" class="muted"></p>
+        <p id="stat" class="stat"></p>
+        <div id="bars" class="bars"></div>
+      </section>
+
+      <section id="answers-card" class="card">
+        <h3>Answers</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>Workshop</th><th>Answer</th><th>Time</th></tr></thead>
+            <tbody id="answers"></tbody>
+          </table>
+        </div>
+        <p id="no-answers" class="muted" hidden>No answers yet.</p>
+      </section>
+
+      <section class="card">
+        <h3>Not answered yet</h3>
+        <ul id="missing" class="chips"></ul>
+        <p id="all-in" class="ok" hidden>Everyone has answered.</p>
+      </section>
+
+      <section class="card">
+        <h3>Export CSV</h3>
+        <div class="form-row">
+          <label>From <input id="from" type="date"></label>
+          <label>To <input id="to" type="date"></label>
+          <label>Workshop
+            <select id="ex-workshop">
+              <option value="">All</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+            </select>
+          </label>
+          <button type="button" id="export" class="btn small">Download CSV</button>
+        </div>
+        <p id="export-msg" class="muted" role="status"></p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

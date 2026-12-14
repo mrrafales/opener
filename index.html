@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Class Opener</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/student.js"></script>
+</head>
+<body class="student">
+  <main class="wrap">
+    <header class="top">
+      <h1>Class Opener</h1>
+      <p id="today" class="muted"></p>
+    </header>
+
+    <section id="view-loading" class="card" aria-live="polite">
+      <p>Loading today's question…</p>
+    </section>
+
+    <section id="view-error" class="card" hidden>
+      <h2>Something went wrong</h2>
+      <p id="error-msg"></p>
+      <button type="button" id="retry" class="btn primary">Try again</button>
+    </section>
+
+    <section id="view-none" class="card" hidden>
+      <h2>No opener today</h2>
+      <p>There's no question right now. Check with your teacher.</p>
+    </section>
+
+    <section id="view-workshop" class="card" hidden>
+      <h2>Which workshop are you in?</h2>
+      <div id="workshop-list" class="stack"></div>
+    </section>
+
+    <section id="view-alias" class="card" hidden>
+      <h2>Pick your student code</h2>
+      <div id="alias-list" class="grid"></div>
+      <button type="button" id="back-workshop" class="link">← Back</button>
+    </section>
+
+    <section id="view-question" class="card" hidden>
+      <p class="who">Answering as <strong id="who"></strong>
+        <button type="button" id="change-alias" class="link">Not you?</button></p>
+      <h2 id="prompt"></h2>
+      <form id="answer-form" novalidate>
+        <div id="answer-area"></div>
+        <p id="form-msg" class="msg" role="alert"></p>
+        <button type="submit" id="submit" class="btn primary">Submit</button>
+      </form>
+    </section>
+
+    <section id="view-done" class="card" hidden>
+      <h2>Thanks! Your answer was saved.</h2>
+      <p>Your answer: <strong id="your-answer"></strong></p>
+      <button type="button" id="edit-answer" class="link">Change my answer</button>
+    </section>
+  </main>
+</body>
+</html>
